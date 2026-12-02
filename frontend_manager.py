@@ -1,3 +1,5 @@
+import math
+
 class FrontendManager:
     def __init__(self, manager):
         self.employee_manager = manager
@@ -24,7 +26,7 @@ class FrontendManager:
             try:
                 number = float(input(message))
 
-                if number >= 0 and number != float('inf') and number != float('nan'):
+                if math.isfinite(number) and number >= 0:
                     return number
 
                 print("Invalid input! Please enter a non-negative number.")
@@ -36,7 +38,13 @@ class FrontendManager:
     def _read_integer(message):
         while True:
             try:
-                return int(input(message))
+                number = int(input(message))
+
+                if number >= 0:
+                    return number
+
+                print("Invalid input! Please enter a non-negative integer.")
+
             except ValueError:
                 print("Invalid input! Please enter an integer.")
 
@@ -52,7 +60,7 @@ class FrontendManager:
 
             print("Name cannot be empty!")
 
-        age = FrontendManager._read_number('Enter the age: ')
+        age = FrontendManager._read_integer('Enter the age: ')
         salary = FrontendManager._read_number('Enter the salary: ')
 
         return name, age, salary

@@ -1,5 +1,6 @@
 from employee import Employee
 from copy import deepcopy
+import math
 
 class EmployeesManager:
     def __init__(self):
@@ -20,7 +21,10 @@ class EmployeesManager:
     def add_employee(self, name, age, salary):
         name = name.strip()
 
-        if not name or age < 0 or salary < 0:
+        if not name or not isinstance(age, int) or age < 0:
+            return False
+
+        if not math.isfinite(salary) or salary < 0:
             return False
 
         if self._search_employee_by_name(name) != -1:
@@ -44,13 +48,13 @@ class EmployeesManager:
         return initial_size - len(self.employees_list)
 
     def update_salary(self, name, new_salary):
-        if new_salary < 0:
+        if not math.isfinite(new_salary) or new_salary < 0:
             return False
 
-        idx = self._search_employee_by_name(name)
+        idx = self._search_employee_by_name(name.strip())
 
-        if idx != -1:
-            self.employees_list[idx].salary = new_salary
-            return True
+        if idx == -1:
+            return False
 
-        return False
+        self.employees_list[idx].salary = new_salary
+        return True
